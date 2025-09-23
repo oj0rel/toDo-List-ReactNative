@@ -1,17 +1,36 @@
-import { EntradaDeTexto } from '@/components/EntradaDeTexto';
+import { Formulario } from '@/components/Formulario';
+import { Lista } from '@/components/Lista';
 import { Titulo } from '@/components/Titulo';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 export default function Index() {
+  const [texto, setTexto] = useState("");
+  const [lista, setLista] = useState<string[]>([]);
+
+  function adicionarItem() {
+    if (texto.trim().length === 0) {
+      return;
+    }
+
+    setLista(itensAnteriores => [...itensAnteriores, texto]);
+    setTexto("");
+  }
+
   return (
     <View style={styles.container}>
         
         <View style={styles.todoList}>
             <Titulo />
 
-            <View style={styles.formulario}>
-                <EntradaDeTexto />
-            </View>
+            <Formulario
+              title="ADICIONAR"
+              value={texto}
+              onChangeText={setTexto}
+              onPress={adicionarItem}
+            />
+
+            <Lista data={lista} />
         </View>
 
     </View>
@@ -32,10 +51,5 @@ const styles = StyleSheet.create({
     fontFamily: 'Space Mono-Regular',
     padding: 1,
     width: '100%',
-  },
-  formulario: {
-    display: 'flex',
-    justifyContent: 'center',
-    marginTop: 20,
   },
 });
